@@ -1,289 +1,225 @@
 // ============================================================
-// Every piece of text, link, and list on the site lives here.
-// Edit this file to update the site - you should not need to
-// touch any component file for a content change.
+// Every piece of text and every link on the site lives here.
+// Only facts from Kyle's resume: nothing invented.
 // ============================================================
 
-export interface NavLink {
+export type DiagramKey =
+  | 'adder'
+  | 'bfs'
+  | 'dp'
+  | 'halfAdder'
+  | 'graph'
+  | 'curve'
+  | 'dots'
+  | 'chain'
+  | 'bars'
+  | 'roadmap';
+
+export interface Link {
   label: string;
   href: string;
 }
 
-export interface Nav {
-  links: NavLink[];
-}
+export const profile = {
+  name: 'Kyle Dang',
+  fullName: 'Kyle (Khoa) Dang',
+  headline: 'Computer Engineering student at Drexel University',
+  tagline: 'I build digital circuits in Verilog and solve algorithm problems for ICPC.',
+  location: 'Philadelphia, PA',
+  photo: '/profile.jpg',
+  intro: [
+    "I'm a Computer Engineering student in the Honors Program at Drexel University. I'm interested in digital hardware: how logic gates become adders, and how small, reusable modules add up to larger circuits.",
+    "I'm learning Verilog RTL from the ground up, covering combinational and sequential logic, module hierarchy, and simulation with testbenches. So far I've built ripple-carry, carry-select and adder-subtractor circuits.",
+    'I also compete in programming contests. I placed 37th at the ICPC North America Mid-Atlantic Regional in November 2026, and I train every day on CSES and LeetCode, with 185 solutions published on GitHub.',
+    "I'm open to co-op and internship opportunities.",
+  ],
+  links: [
+    { label: 'Email', href: 'mailto:dangmkhoa2522@gmail.com' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kyledang2522/' },
+    { label: 'GitHub', href: 'https://github.com/kct26' },
+  ] as Link[],
+};
 
-export interface QuickLink {
-  label: string;
-  href: string;
-  icon: 'download' | 'link';
-}
+// Big numbers shown under the intro: all straight from the resume.
+export const stats: { value: string; label: string }[] = [
+  { value: '37th', label: 'ICPC NA Mid-Atlantic Regional' },
+  { value: '185', label: 'algorithm problems solved and published' },
+  { value: '300+', label: 'children taught through volunteering' },
+];
 
-export interface Hero {
-  name: string;
-  role: string;
-  bio: string[];
-  location: string;
-  availability: string;
-  quickLinks: QuickLink[];
-  primaryCta: { label: string; href: string };
-}
+export const heroFigures: { diagram: DiagramKey; caption: string }[] = [
+  {
+    diagram: 'adder',
+    caption:
+      'A 4-bit ripple-carry adder built from full-adder modules: 0111 + 0001 = 1000, with the carry rippling from bit 0 to bit 3.',
+  },
+  {
+    diagram: 'bfs',
+    caption: 'Breadth-first search visiting a graph one layer at a time. Numbers are distances from the source.',
+  },
+  {
+    diagram: 'dp',
+    caption:
+      'Counting grid paths with dynamic programming: each cell is the sum of the cell above it and the cell to its left.',
+  },
+];
 
-export interface SkillGroup {
-  category: string;
-  items: string[];
-}
-
-export interface ProjectLink {
-  label: string;
-  href: string;
-}
+export const focusAreas: { title: string; description: string; diagram: DiagramKey }[] = [
+  {
+    title: 'Digital Hardware',
+    description: 'Verilog RTL: combinational and sequential logic, reusable modules, simulation and testbenches.',
+    diagram: 'halfAdder',
+  },
+  {
+    title: 'Competitive Programming',
+    description: 'ICPC training in C++: graphs, sorting and searching, and dynamic programming.',
+    diagram: 'graph',
+  },
+  {
+    title: 'Mathematics',
+    description: 'Linear algebra and multivariable calculus. Competed in the William Lowell Putnam Competition.',
+    diagram: 'curve',
+  },
+  {
+    title: 'Teaching',
+    description: 'Co-founded a volunteer program that taught math, internet safety and programming to 300+ children.',
+    diagram: 'dots',
+  },
+];
 
 export interface Project {
-  // Real screenshot/GIF demonstrating the project in action - shown
-  // when the file exists at this path (see public/images/projects/README.txt).
-  // Left off the page entirely if the file is missing.
-  image?: string;
-  title: string;
-  tag: string;
-  description: string;
-  highlights: string[];
-  stack: string[];
-  links: ProjectLink[];
-}
-
-export interface ExperienceItem {
   title: string;
   period: string;
+  description: string;
+  highlights: string[];
+  tags: string[];
+  links: Link[];
+  diagram: DiagramKey;
+}
+
+export const projects: Project[] = [
+  {
+    title: 'Verilog RTL Practice',
+    period: 'Ongoing',
+    description:
+      'Working through the HDLBits Verilog problem set, from vectors toward finite state machines and sequential design.',
+    highlights: [
+      'Completed 36 exercises covering vectors, module hierarchy and procedural blocks.',
+      'Built ripple-carry, carry-select and adder-subtractor circuits from reusable modules, with latch-free combinational logic.',
+    ],
+    tags: ['Verilog', 'HDLBits'],
+    links: [],
+    diagram: 'chain',
+  },
+  {
+    title: 'Algorithm Solutions',
+    period: 'Ongoing',
+    description: 'Daily ICPC training, published as two public repositories organized by topic.',
+    highlights: [
+      'Solved and published 185 problems: 129 CSES problems in C++ and 56 LeetCode problems in Python.',
+      'Includes 36 graph, 35 sorting and searching, and 22 dynamic-programming problems.',
+    ],
+    tags: ['C++', 'Python'],
+    links: [
+      { label: 'CSES solutions', href: 'https://github.com/kct26/CSES-SOLUTIONS' },
+      { label: 'LeetCode solutions', href: 'https://github.com/kct26/Algole' },
+    ],
+    diagram: 'bars',
+  },
+  {
+    title: 'KDCP: Competitive Programming Roadmap',
+    period: '2026',
+    description: 'A 12-month competitive programming roadmap with notes, C++ reference code and curated problems.',
+    highlights: [
+      'Each topic has an explanation, C++ reference code and a list of practice problems.',
+      'Problems are drawn from Codeforces, CSES, AtCoder and Kattis.',
+    ],
+    tags: ['C++', 'Web'],
+    links: [{ label: 'Source', href: 'https://github.com/kct26/kdcp' }],
+    diagram: 'roadmap',
+  },
+];
+
+export interface ExperienceItem {
+  role: string;
   org: string;
+  period: string;
   location: string;
   bullets: string[];
 }
+
+export const experience: ExperienceItem[] = [
+  {
+    role: 'Selected Participant, Virtual Discovery Event',
+    org: 'Susquehanna International Group (SIG)',
+    period: 'Dec 2026',
+    location: 'Virtual',
+    bullets: [
+      'Selected from hundreds of applicants for an industry discovery program exploring quantitative trading, technology, and strategic problem-solving.',
+    ],
+  },
+  {
+    role: 'Co-Founder, Digital Skills Education Project',
+    org: "In partnership with SOS Children's Village Go Vap",
+    period: 'Jun 2024 – Aug 2026',
+    location: 'Ho Chi Minh City, Vietnam',
+    bullets: [
+      'Taught math, internet safety and introductory programming to 300+ children, with weekly in-person and Zoom lessons.',
+    ],
+  },
+  {
+    role: 'Event Coordinator, Lumiere LHP Photography Club',
+    org: 'Le Hong Phong High School for the Gifted',
+    period: 'Dec 2023 – May 2026',
+    location: 'Ho Chi Minh City, Vietnam',
+    bullets: ["Led a 15-person team running school events and grew the club's social media page to 54,000+ followers."],
+  },
+];
+
+export const awards: { result: string; event: string; date: string }[] = [
+  { result: '37th Place', event: 'ICPC North America Mid-Atlantic Regional', date: 'Nov 2026' },
+  { result: 'Competitor', event: 'William Lowell Putnam Mathematical Competition', date: 'Dec 2026' },
+  { result: 'Third Place in Informatics', event: 'Ho Chi Minh City Excellent Student Contest, Grade 12', date: 'Mar 2026' },
+  { result: 'Honorable Mention', event: 'ICPC Vietnam National Programming Contest', date: 'Nov 2024' },
+  { result: 'Honorable Mention', event: 'ICPC Vietnam Northern Provincial Programming Contest', date: 'Oct 2024' },
+  { result: 'Honorable Mention', event: 'ICPC Vietnam Central Provincial Programming Contest', date: 'Sep 2024' },
+  { result: 'Second Place in Mathematics', event: 'Ho Chi Minh City Excellent Student Contest, Grade 9', date: 'Mar 2023' },
+];
 
 export interface EducationEntry {
   school: string;
   degree: string;
-  location: string;
   period: string;
-  bullets: string[];
+  location: string;
+  details: { label: string; text: string }[];
 }
 
-export interface ContactLink {
-  label: string;
-  // The actual displayed text - e.g. "dangmkhoa2522@gmail.com" for the
-  // Email entry - distinct from `label`, which is the bold category
-  // prefix ("Email:") shown before it.
-  value: string;
-  href: string;
-}
-
-export interface Contact {
-  links: ContactLink[];
-}
-
-export interface SocialEntry {
-  label: string;
-  href: string;
-}
-
-export interface Socials {
-  email: SocialEntry;
-  linkedin: SocialEntry;
-}
-
-export interface FooterData {
-  name: string;
-  year: string;
-  thoughtsLabel: string;
-  thoughtsUrl: string;
-}
-
-export const nav: Nav = {
-  links: [
-    { label: 'Home', href: '/' },
-    { label: 'Skills', href: '/#skills' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'Experience', href: '/experience' },
-    { label: 'Contact', href: '/#contact' },
-  ],
-};
-
-export const hero: Hero = {
-  name: 'Kyle Dang',
-  role: 'Electrical & Computer Engineering Student',
-  bio: [
-    'I design and build hardware end to end - a 4-bit CPU in Verilog on FPGA, STM32 firmware, and PID control loops in C++. I test everything on the bench before I trust it in code.',
-    "I'm currently a research assistant supporting a low-power sensor network project at Drexel, and I TA the Digital Logic course - mixing hands-on lab work with helping other students get there too.",
-    'My project work spans a custom 4-bit CPU on FPGA, an STM32-based battery management system with cell balancing and fault detection, and an ESP32 air quality monitor streaming live telemetry to a dashboard - each built from schematic to firmware.',
-  ],
-  location: 'Philadelphia, PA',
-  availability: 'Open to relocate / co-op / internship',
-  quickLinks: [
-    // Drop your resume PDF at public/resume.pdf and this link works
-    // immediately - see public/README.txt.
-    { label: 'Resume', href: '/resume.pdf', icon: 'download' },
-    { label: 'GitHub', href: '#', icon: 'link' },
-  ],
-  primaryCta: { label: 'View projects', href: '#projects' },
-};
-
-export const skills: SkillGroup[] = [
-  {
-    category: 'Languages',
-    items: ['C', 'C++', 'Python', 'Verilog', 'VHDL', 'SystemVerilog', 'C#', 'JavaScript'],
-  },
-  {
-    category: 'Hardware / Embedded',
-    items: ['STM32', 'ESP32', 'Arduino', 'FPGA', 'KiCad', 'Oscilloscope / DMM', 'I2C / SPI / UART', 'Ethernet', 'TCP/IP'],
-  },
-  {
-    category: 'Software / Tools',
-    items: ['Git', 'Linux', 'Docker', 'CI/CD', 'FreeRTOS', 'React', 'Node.js'],
-  },
-  {
-    category: 'Concepts',
-    items: ['Computer Architecture', 'Digital Logic', 'Signal Processing', 'Networking', 'RTOS Scheduling'],
-  },
-];
-
-export const projects: Project[] = [
-  {
-    image: '/images/projects/battery-management.png',
-    title: 'Battery Management Firmware',
-    tag: 'firmware',
-    description: 'Custom C firmware for an STM32-based battery management system.',
-    highlights: [
-      'Implemented cell balancing and fault detection in a FreeRTOS task loop',
-      'Built a UART telemetry link feeding a live monitoring dashboard',
-    ],
-    stack: ['C', 'STM32', 'FreeRTOS'],
-    links: [
-      { label: 'Source', href: '#' },
-      { label: 'Write-up', href: '#' },
-    ],
-  },
-  {
-    image: '/images/projects/fpga-cpu.png',
-    title: '4-bit CPU on FPGA',
-    tag: 'hardware',
-    description: 'A minimal 4-bit CPU designed in Verilog, synthesized to an FPGA dev board.',
-    highlights: [
-      'Designed a custom ISA, ALU, and register file from scratch',
-      'Wrote a Python assembler to compile programs down to machine code',
-    ],
-    stack: ['Verilog', 'FPGA', 'Python'],
-    links: [
-      { label: 'Source', href: '#' },
-      { label: 'Demo', href: '#' },
-    ],
-  },
-  {
-    image: '/images/projects/air-quality-monitor.png',
-    title: 'IoT Air Quality Monitor',
-    tag: 'full-stack',
-    description: 'ESP32 sensor node streaming live readings to a React dashboard.',
-    highlights: [
-      'Published sensor data over MQTT with automatic reconnect handling',
-      'Built historical charts and configurable threshold alerts',
-    ],
-    stack: ['ESP32', 'MQTT', 'React'],
-    links: [
-      { label: 'Source', href: '#' },
-      { label: 'Live demo', href: '#' },
-    ],
-  },
-  {
-    image: '/images/projects/line-following-robot.png',
-    title: 'Line-Following Robot',
-    tag: 'robotics',
-    description: 'PID-controlled line follower built from scratch for competition speed runs.',
-    highlights: [
-      'Designed a custom PCB and IR sensor array in KiCad',
-      'Tuned a PID control loop in C++ for stable high-speed tracking',
-    ],
-    stack: ['C++', 'KiCad', 'PID Control'],
-    links: [
-      { label: 'Source', href: '#' },
-      { label: 'Video', href: '#' },
-    ],
-  },
-];
-
-export const experience: ExperienceItem[] = [
-  {
-    title: 'Embedded Systems Intern',
-    period: 'Summer 2026',
-    org: 'Company Name',
-    location: 'City, State',
-    bullets: [
-      'Wrote and tested firmware modules for a sensor product line.',
-      'Reduced power draw in sleep mode by tuning peripheral configs.',
-    ],
-  },
-  {
-    title: 'Undergraduate Research Assistant',
-    period: '2025 - present',
-    org: 'Drexel University',
-    location: 'Philadelphia, PA',
-    bullets: [
-      'Supporting a lab project on low-power sensor networks.',
-      'Built test rigs and automated data collection scripts.',
-    ],
-  },
-  {
-    title: 'Teaching Assistant, Digital Logic',
-    period: '2025',
-    org: 'Drexel University',
-    location: 'Philadelphia, PA',
-    bullets: ['Ran weekly lab sections and held office hours for ~40 students.'],
-  },
-];
-
-// NOTE: dates for Lê Hồng Phong are whatever you last set in the Vite
-// version - double check them here since this file was ported by hand.
 export const education: EducationEntry[] = [
   {
     school: 'Drexel University',
-    degree: 'B.S. in Computer Engineering',
+    degree: 'B.S. in Computer Engineering, Honors Program',
+    period: 'Expected June 2030',
     location: 'Philadelphia, PA',
-    period: 'August 2026 - May 2030 (expected)',
-    bullets: [
-      'GPA: x / 4.0',
-      'Coursework: ',
-      'Awards: ',
+    details: [
+      {
+        label: 'Coursework',
+        text: 'Digital Logic Design, Programming for Engineers, Physics I (Mechanics), Physics II (Electricity & Magnetism), Linear Algebra, Multivariable Calculus, Engineering Design & Data Analysis',
+      },
     ],
   },
   {
-    school: 'Le Hong Phong High School For The Gifted',
-    degree: 'High School Diploma, Mathematics',
+    school: 'Le Hong Phong High School for the Gifted',
+    degree: 'High School Diploma, Mathematics Specialized Program',
+    period: 'May 2026',
     location: 'Ho Chi Minh City, Vietnam',
-    period: 'August 2023 - May 2026',
-    bullets: [
-      'AP Calculus BC: 5/5, AP Computer Science A: 5/5, AP Statistics: 4/5,\nAP Physics C Mechanics: 4/5, AP Physics C E&M: 4/5',
-      'Activities: Lumiere Photography Club',
+    details: [
+      { label: 'GPA', text: '9.2/10 · SAT 1500 (Math 790)' },
+      {
+        label: 'AP',
+        text: 'Calculus BC (5), Computer Science A (5), Physics C: Mechanics (4), Physics C: Electricity & Magnetism (4)',
+      },
     ],
   },
 ];
 
-export const contact: Contact = {
-  links: [
-    { label: 'Email', value: 'dangmkhoa2522@gmail.com', href: 'mailto:dangmkhoa2522@gmail.com' },
-    { label: 'LinkedIn', value: 'linkedin.com/in/kyledang2522', href: 'https://www.linkedin.com/in/kyledang2522/' },
-    { label: 'GitHub', value: 'github.com/kct26', href: 'https://github.com/kct26' },
-  ],
-};
-
-// The actual displayable email address / LinkedIn handle, used by the
-// Hero contact row. Distinct from contact.links (generic "Email"/"LinkedIn"
-// labels used for the Contact section) and footer.name (the "made by" credit).
-export const socials: Socials = {
-  email: { label: 'dangmkhoa2522@gmail.com', href: 'mailto:dangmkhoa2522@gmail.com' },
-  linkedin: { label: 'linkedin.com/in/kyledang2522', href: 'https://www.linkedin.com/in/kyledang2522/' },
-};
-
-export const footer: FooterData = {
-  name: 'Kyle Dang',
-  year: '2026',
-  thoughtsLabel: 'kyle-thoughts.vercel.app',
-  thoughtsUrl: 'https://kyle-thoughts.vercel.app',
-};
+export const languages = 'Vietnamese (native) · English (fluent, IELTS 8.0)';
