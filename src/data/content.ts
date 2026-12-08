@@ -4,9 +4,6 @@
 // ============================================================
 
 export type DiagramKey =
-  | 'adder'
-  | 'bfs'
-  | 'dp'
   | 'halfAdder'
   | 'graph'
   | 'curve'
@@ -22,16 +19,14 @@ export interface Link {
 
 export const profile = {
   name: 'Kyle Dang',
-  fullName: 'Kyle (Khoa) Dang',
+  fullName: 'Kyle Dang',
   headline: 'Computer Engineering student at Drexel University',
-  tagline: 'I build digital circuits in Verilog and solve algorithm problems for ICPC.',
   location: 'Philadelphia, PA',
   photo: '/profile.jpg',
   intro: [
-    "I'm a Computer Engineering student in the Honors Program at Drexel University. I'm interested in digital hardware: how logic gates become adders, and how small, reusable modules add up to larger circuits.",
-    "I'm learning Verilog RTL from the ground up, covering combinational and sequential logic, module hierarchy, and simulation with testbenches. So far I've built ripple-carry, carry-select and adder-subtractor circuits.",
-    'I also compete in programming contests. I placed 37th at the ICPC North America Mid-Atlantic Regional in November 2026, and I train every day on CSES and LeetCode, with 185 solutions published on GitHub.',
-    "I'm open to co-op and internship opportunities.",
+    "I'm a Computer Engineering student in the Honors Program at Drexel University. My main interest is digital hardware: how logic gates become adders, and how small, reusable modules add up to larger circuits.",
+    "I'm learning Verilog RTL from the ground up, covering combinational and sequential logic, module hierarchy, and simulation with testbenches. So far I've built ripple-carry, carry-select and adder-subtractor circuits, and I'm moving on to finite state machines and sequential design.",
+    'Algorithms are my second focus. I train for ICPC in C++ every day, placed 37th at the ICPC North America Mid-Atlantic Regional in November 2026, and have published 185 solutions on GitHub.',
   ],
   links: [
     { label: 'Email', href: 'mailto:dangmkhoa2522@gmail.com' },
@@ -40,51 +35,57 @@ export const profile = {
   ] as Link[],
 };
 
-// Big numbers shown under the intro: all straight from the resume.
-export const stats: { value: string; label: string }[] = [
-  { value: '37th', label: 'ICPC NA Mid-Atlantic Regional' },
-  { value: '185', label: 'algorithm problems solved and published' },
-  { value: '300+', label: 'children taught through volunteering' },
+// Straight from the resume's Technical Skills section.
+export const skills: { label: string; items: string }[] = [
+  { label: 'Languages', items: 'Verilog, C++, Python' },
+  { label: 'Hardware', items: 'Combinational and sequential logic, modular RTL, simulation and testbenches' },
+  { label: 'Tools', items: 'Git, GitHub, Linux (shell scripting)' },
 ];
 
-export const heroFigures: { diagram: DiagramKey; caption: string }[] = [
-  {
-    diagram: 'adder',
-    caption:
-      'A 4-bit ripple-carry adder built from full-adder modules: 0111 + 0001 = 1000, with the carry rippling from bit 0 to bit 3.',
-  },
-  {
-    diagram: 'bfs',
-    caption: 'Breadth-first search visiting a graph one layer at a time. Numbers are distances from the source.',
-  },
-  {
-    diagram: 'dp',
-    caption:
-      'Counting grid paths with dynamic programming: each cell is the sum of the cell above it and the cell to its left.',
-  },
-];
+export interface FocusArea {
+  title: string;
+  description: string;
+  points: string[];
+  diagram: DiagramKey;
+}
 
-export const focusAreas: { title: string; description: string; diagram: DiagramKey }[] = [
+export const focusAreas: FocusArea[] = [
   {
     title: 'Digital Hardware',
-    description: 'Verilog RTL: combinational and sequential logic, reusable modules, simulation and testbenches.',
+    description:
+      'My main focus. I describe digital circuits in Verilog as small, reusable modules and check them in simulation with testbenches.',
+    points: [
+      '36 HDLBits exercises: vectors, module hierarchy, procedural blocks',
+      'Built ripple-carry, carry-select and adder-subtractor circuits',
+      'Next: finite state machines and sequential design',
+    ],
     diagram: 'halfAdder',
   },
   {
-    title: 'Competitive Programming',
-    description: 'ICPC training in C++: graphs, sorting and searching, and dynamic programming.',
+    title: 'Algorithms & Competitive Programming',
+    description: 'I train for ICPC in C++ every day and publish my solutions, organized by topic.',
+    points: [
+      '37th, ICPC North America Mid-Atlantic Regional (Nov 2026)',
+      '185 problems published: 129 CSES in C++, 56 LeetCode in Python',
+      'HackerRank Problem Solving (Intermediate) certificate',
+    ],
     diagram: 'graph',
   },
   {
     title: 'Mathematics',
-    description: 'Linear algebra and multivariable calculus. Competed in the William Lowell Putnam Competition.',
+    description: 'I come from a specialized mathematics program, and math is the base for both hardware and algorithms.',
+    points: [
+      'Competed in the William Lowell Putnam Competition (Dec 2026)',
+      'Second Place in Mathematics, HCMC Excellent Student Contest (Grade 9)',
+      'Linear Algebra and Multivariable Calculus at Drexel',
+    ],
     diagram: 'curve',
   },
-  {
-    title: 'Teaching',
-    description: 'Co-founded a volunteer program that taught math, internet safety and programming to 300+ children.',
-    diagram: 'dots',
-  },
+];
+
+export const certifications: { title: string; issuer: string; date?: string }[] = [
+  { title: 'Galactic Problem Solver', issuer: '2026 NASA Space Apps Challenge', date: 'Nov 2026' },
+  { title: 'Problem Solving (Intermediate)', issuer: 'HackerRank' },
 ];
 
 export interface Project {
@@ -108,7 +109,7 @@ export const projects: Project[] = [
       'Built ripple-carry, carry-select and adder-subtractor circuits from reusable modules, with latch-free combinational logic.',
     ],
     tags: ['Verilog', 'HDLBits'],
-    links: [],
+    links: [{ label: 'Try the adder demo', href: '#demos' }],
     diagram: 'chain',
   },
   {
@@ -203,7 +204,7 @@ export const education: EducationEntry[] = [
     details: [
       {
         label: 'Coursework',
-        text: 'Digital Logic Design, Programming for Engineers, Physics I (Mechanics), Physics II (Electricity & Magnetism), Linear Algebra, Multivariable Calculus, Engineering Design & Data Analysis',
+        text: 'Digital Logic Design, Programming for Engineers, Physics II (Electricity & Magnetism), Linear Algebra, Multivariable Calculus',
       },
     ],
   },
