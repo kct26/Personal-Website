@@ -6,17 +6,15 @@ Personal website of **Kyle (Khoa) Dang**, a Computer Engineering student in the 
 
 I'm interested in digital hardware design and I'm learning Verilog RTL from the ground up. I also compete in programming contests: I placed 37th at the ICPC North America Mid-Atlantic Regional (Nov 2026) and competed in the William Lowell Putnam Mathematical Competition (Dec 2026).
 
-Before Drexel, I studied in the Mathematics Specialized Program at Le Hong Phong High School for the Gifted in Ho Chi Minh City, Vietnam, where I co-founded a volunteer program that taught math, internet safety and programming to 300+ children.
+Before Drexel, I studied in the Mathematics Specialized Program at Le Hong Phong High School for the Gifted in Ho Chi Minh City, Vietnam.
 
 ## On the site
 
 - About me
 - What I do
+- Interactive demos
 - Projects
-- Experience and leadership
-- Competitions and awards
-- Education
-- Contact
+- Background: experience, competitions and awards, education
 
 ## Contact
 

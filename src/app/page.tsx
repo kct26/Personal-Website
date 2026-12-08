@@ -3,12 +3,10 @@ import type { CSSProperties } from 'react';
 import Demos from '@/components/Demos';
 import Diagram, { THUMB_COLORS } from '@/components/diagrams';
 import Reveal from '@/components/Reveal';
-import { awards, certifications, education, experience, focusAreas, languages, profile, projects, skills } from '@/data/content';
+import { awards, education, experience, focusAreas, languages, profile, projects, skills } from '@/data/content';
 
 const NAV = [
-  { label: 'About', href: '#about' },
-  { label: 'What I Do', href: '#focus' },
-  { label: 'Demos', href: '#demos' },
+  { label: 'Home', href: '#top' },
   { label: 'Projects', href: '#projects' },
   { label: 'Background', href: '#background' },
 ];
@@ -75,7 +73,7 @@ export default function Home() {
           <div className="wrap about-grid">
             <div data-reveal>
               <h1 className="section-title">About Me</h1>
-              <p className="lead">Welcome! I&apos;m Kyle.</p>
+              <p className="lead">Hi, I&apos;m Kyle Dang!</p>
               {profile.intro.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -167,74 +165,62 @@ export default function Home() {
         <section id="background" className="section">
           <div className="wrap">
             <h2 className="section-title" data-reveal>Background</h2>
-            <div className="bg-grid">
-              <div className="bg-col" data-reveal>
-                <h3 className="bg-heading">Experience &amp; Leadership</h3>
-                <ol className="timeline">
-                  {experience.map((e) => (
-                    <li key={e.role} className="timeline-item">
-                      <h4>{e.role}</h4>
-                      <p className="muted small">
-                        {e.period} · {e.org} · {e.location}
-                      </p>
-                      {e.bullets.map((b) => (
-                        <p key={b} className="timeline-text">{b}</p>
-                      ))}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="bg-col" data-reveal style={delay(1)}>
-                <h3 className="bg-heading">Competitions &amp; Awards</h3>
-                <ul className="awards">
-                  {awards.map((a) => (
-                    <li key={`${a.event}${a.date}`} className="award">
-                      <div className="award-top">
-                        <span className="award-result">{a.result}</span>
-                        <span className="muted small nowrap">{a.date}</span>
-                      </div>
-                      <span className="award-event">{a.event}</span>
-                    </li>
-                  ))}
-                </ul>
-                <h3 className="bg-heading bg-subheading">Certifications</h3>
-                <ul className="awards">
-                  {certifications.map((c) => (
-                    <li key={c.title} className="award">
-                      <div className="award-top">
-                        <span className="award-result">{c.title}</span>
-                        {c.date && <span className="muted small nowrap">{c.date}</span>}
-                      </div>
-                      <span className="award-event">{c.issuer}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="bg-col" data-reveal style={delay(2)}>
-                <h3 className="bg-heading">Education</h3>
-                {education.map((ed) => (
-                  <div key={ed.school} className="edu">
-                    <h4>{ed.school}</h4>
-                    <p className="edu-degree">{ed.degree}</p>
-                    <p className="muted small">
-                      {ed.period} · {ed.location}
-                    </p>
-                    <dl className="edu-details">
-                      {ed.details.map((dd) => (
-                        <div key={dd.label}>
-                          <dt>{dd.label}</dt>
-                          <dd>{dd.text}</dd>
-                        </div>
-                      ))}
-                    </dl>
+            <div className="bg-block" data-reveal>
+              <h3 className="bg-heading">Experience</h3>
+              {experience.map((e) => (
+                <article key={e.role} className="entry">
+                  <div className="entry-head">
+                    <h4>{e.role}</h4>
+                    <span className="entry-date">{e.period}</span>
                   </div>
+                  <p className="entry-sub">
+                    {e.org} · {e.location}
+                  </p>
+                  {e.bullets.map((b) => (
+                    <p key={b} className="entry-text">{b}</p>
+                  ))}
+                </article>
+              ))}
+            </div>
+
+            <div className="bg-block" data-reveal>
+              <h3 className="bg-heading">Competitions &amp; Awards</h3>
+              <ul className="award-list">
+                {awards.map((a) => (
+                  <li key={`${a.event}${a.date}`} className="entry-head award-row">
+                    <span>
+                      <strong>{a.result}</strong>
+                      <span className="entry-sub-inline"> · {a.event}</span>
+                    </span>
+                    <span className="entry-date">{a.date}</span>
+                  </li>
                 ))}
-                <p className="muted small languages">
-                  <strong>Languages:</strong> {languages}
-                </p>
+              </ul>
+            </div>
+
+            <div className="bg-block" data-reveal>
+              <h3 className="bg-heading">Education</h3>
+              <div className="edu-cols">
+                {education.map((ed) => (
+                  <article key={ed.school} className="entry">
+                    <div className="entry-head">
+                      <h4>{ed.school}</h4>
+                      <span className="entry-date">{ed.period}</span>
+                    </div>
+                    <p className="entry-sub">
+                      {ed.degree} · {ed.location}
+                    </p>
+                    {ed.details.map((d) => (
+                      <p key={d.label} className="entry-text">
+                        <strong>{d.label}:</strong> {d.text}
+                      </p>
+                    ))}
+                  </article>
+                ))}
               </div>
+              <p className="entry-text bg-languages">
+                <strong>Languages:</strong> {languages}
+              </p>
             </div>
           </div>
         </section>

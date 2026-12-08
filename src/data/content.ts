@@ -67,7 +67,6 @@ export const focusAreas: FocusArea[] = [
     points: [
       '37th, ICPC North America Mid-Atlantic Regional (Nov 2026)',
       '185 problems published: 129 CSES in C++, 56 LeetCode in Python',
-      'HackerRank Problem Solving (Intermediate) certificate',
     ],
     diagram: 'graph',
   },
@@ -81,11 +80,6 @@ export const focusAreas: FocusArea[] = [
     ],
     diagram: 'curve',
   },
-];
-
-export const certifications: { title: string; issuer: string; date?: string }[] = [
-  { title: 'Galactic Problem Solver', issuer: '2026 NASA Space Apps Challenge', date: 'Nov 2026' },
-  { title: 'Problem Solving (Intermediate)', issuer: 'HackerRank' },
 ];
 
 export interface Project {
@@ -136,7 +130,10 @@ export const projects: Project[] = [
       'Problems are drawn from Codeforces, CSES, AtCoder and Kattis.',
     ],
     tags: ['C++', 'Web'],
-    links: [{ label: 'Source', href: 'https://github.com/kct26/kdcp' }],
+    links: [
+      { label: 'Live site', href: 'https://kct26.github.io/kdcp/' },
+      { label: 'Source', href: 'https://github.com/kct26/kdcp' },
+    ],
     diagram: 'roadmap',
   },
 ];
@@ -158,22 +155,6 @@ export const experience: ExperienceItem[] = [
     bullets: [
       'Selected from hundreds of applicants for an industry discovery program exploring quantitative trading, technology, and strategic problem-solving.',
     ],
-  },
-  {
-    role: 'Co-Founder, Digital Skills Education Project',
-    org: "In partnership with SOS Children's Village Go Vap",
-    period: 'Jun 2024 – Aug 2026',
-    location: 'Ho Chi Minh City, Vietnam',
-    bullets: [
-      'Taught math, internet safety and introductory programming to 300+ children, with weekly in-person and Zoom lessons.',
-    ],
-  },
-  {
-    role: 'Event Coordinator, Lumiere LHP Photography Club',
-    org: 'Le Hong Phong High School for the Gifted',
-    period: 'Dec 2023 – May 2026',
-    location: 'Ho Chi Minh City, Vietnam',
-    bullets: ["Led a 15-person team running school events and grew the club's social media page to 54,000+ followers."],
   },
 ];
 
