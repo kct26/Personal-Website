@@ -10,6 +10,9 @@
   --accent: #283593;
   --accent-soft: #e8eaf6;
   --warm: #c0392b;
+  --bg: #fff;
+  --surface: #fff;
+  --topbar-bg: rgba(255, 255, 255, 0.86);
   --radius: 12px;
   --wrap: 1120px;
   --sans: var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -33,7 +36,7 @@ body {
   font-size: 17px;
   line-height: 1.75;
   color: var(--text);
-  background: #fff;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -93,7 +96,7 @@ html {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.86);
+  background: var(--topbar-bg);
   backdrop-filter: saturate(160%) blur(12px);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -237,7 +240,7 @@ html {
   padding: 0 22px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
@@ -327,7 +330,7 @@ h3,
 .fig-frame {
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--surface);
   padding: 18px;
   transition: box-shadow 0.3s;
 }
@@ -351,7 +354,7 @@ h3,
 
 /* Cards */
 .card {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
@@ -513,7 +516,7 @@ h3,
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface);
   border: 3px solid var(--accent);
 }
 
@@ -1576,7 +1579,7 @@ h3,
   bottom: 4px;
   left: 4px;
   border-radius: 7px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   transition: transform 0.35s var(--ease);
 }
@@ -1601,7 +1604,7 @@ h3,
 .bgx-card {
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   padding: 22px 24px 8px;
   animation: bgx-in 0.35s var(--ease);
 }
@@ -1649,7 +1652,7 @@ h3,
 }
 
 .tl-mark.logo {
-  background: #fff;
+  background: #fff; /* logos are drawn for a white background */
   border: 1px solid var(--line);
   overflow: hidden;
   padding: 7px;
@@ -1763,7 +1766,7 @@ h3,
 .demo {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -1792,7 +1795,7 @@ h3,
 .demo-tab.active {
   color: var(--accent);
   border-bottom-color: var(--accent);
-  background: #fff;
+  background: var(--surface);
 }
 
 .demo-stage {
@@ -2090,4 +2093,166 @@ h3,
     flex-direction: column;
     gap: 0;
   }
+}
+
+/* ============================================================
+   Dark mode
+   Follows the system setting until the visitor picks one with the
+   toggle; the choice is stored and applied before first paint.
+   ============================================================ */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #eef0f4;
+  --text: #c8cdd6;
+  --muted: #8b93a1;
+  --line: #2a303b;
+  --tint: #1a1f27;
+  --accent: #9aa8ff;
+  --accent-soft: #252c4f;
+  --warm: #ff7f70;
+  --bg: #0f1216;
+  --surface: #151920;
+  --topbar-bg: rgba(15, 18, 22, 0.82);
+}
+
+html[data-theme='dark'] .card:hover,
+html[data-theme='dark'] .btn:hover {
+  border-color: #3a4250;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='dark'] .btn-primary {
+  color: #0f1216;
+}
+
+/* Colored thumbnails get a faint edge so they don't melt into the page */
+html[data-theme='dark'] .thumb {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme='dark'] .bgx-tabs {
+  background: #1d232c;
+}
+
+html[data-theme='dark'] .bgx-indicator {
+  background: #2a313d;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='dark'] .tl-mark {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line);
+}
+
+html[data-theme='dark'] .tl-loc,
+html[data-theme='dark'] .tl-date {
+  color: var(--muted);
+}
+
+html[data-theme='dark'] .tl-title {
+  color: var(--text);
+}
+
+html[data-theme='dark'] .entry-date,
+html[data-theme='dark'] .entry-sub,
+html[data-theme='dark'] .entry-sub-inline {
+  color: var(--muted);
+}
+
+/* Demos */
+html[data-theme='dark'] .dm-label,
+html[data-theme='dark'] .dm-small {
+  fill: #8b93a1;
+}
+
+html[data-theme='dark'] .dm-wire {
+  stroke: #3a4250;
+}
+
+html[data-theme='dark'] .dm-wire.on,
+html[data-theme='dark'] .dm-wire.tree {
+  stroke: var(--accent);
+}
+
+html[data-theme='dark'] .dm-wire.carry {
+  stroke: var(--warm);
+}
+
+html[data-theme='dark'] .dm-chip,
+html[data-theme='dark'] .dm-box,
+html[data-theme='dark'] .dm-node {
+  fill: #1b2029;
+  stroke: #4a5266;
+}
+
+html[data-theme='dark'] .dm-chip.one,
+html[data-theme='dark'] .dm-box.on {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+
+html[data-theme='dark'] .dm-out {
+  fill: #1b2029;
+  stroke: #3a4250;
+}
+
+html[data-theme='dark'] .dm-out.on,
+html[data-theme='dark'] .dm-cell.end {
+  fill: #3a1f1d;
+  stroke: var(--warm);
+}
+
+/* Filled nodes keep white numbers readable */
+html[data-theme='dark'] .dm-node.on {
+  fill: #4655c9;
+  stroke: #4655c9;
+}
+
+html[data-theme='dark'] .dm-node.src {
+  fill: #c0392b;
+  stroke: #c0392b;
+}
+
+html[data-theme='dark'] .dm-cell {
+  fill: #1a1f27;
+  stroke: #2e3542;
+}
+
+html[data-theme='dark'] .dm-cell.on {
+  fill: var(--accent-soft);
+}
+
+html[data-theme='dark'] .dm-cell.wall {
+  fill: #5a6274;
+  stroke: #5a6274;
+}
+
+html[data-theme='dark'] .dm-bit:hover .dm-chip,
+html[data-theme='dark'] .dm-bit:focus-visible .dm-chip,
+html[data-theme='dark'] .dm-node-g:hover .dm-node,
+html[data-theme='dark'] .dm-node-g:focus-visible .dm-node,
+html[data-theme='dark'] .dm-cell-g:hover .dm-cell,
+html[data-theme='dark'] .dm-cell-g:focus-visible .dm-cell {
+  stroke: var(--warm);
+}
+
+/* Theme toggle: show the icon for the theme you'd switch to */
+.theme-toggle {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-toggle .icon-sun,
+html[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme='dark'] .theme-toggle .icon-sun {
+  display: block;
+}
+
+.icon-ink {
+  fill: var(--ink);
 }
