@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { tidy } from '@/lib/tidy';
 
 // Three small interactive demos of Kyle's work: a 4-bit ripple-carry
 // adder (Verilog practice), breadth-first search and grid-path DP
@@ -37,7 +38,7 @@ export default function Demos() {
         {tab === 'bfs' && <BfsDemo />}
         {tab === 'grid' && <GridDemo />}
       </div>
-      <p className="demo-hint">{hint}</p>
+      <p className="demo-hint">{hint && tidy(hint)}</p>
     </div>
   );
 }
@@ -162,7 +163,7 @@ function AdderDemo() {
         <strong>Critical path.</strong> For these inputs the carry travels through{' '}
         <strong>{chain} full adder{chain === 1 ? '' : 's'}</strong>; the worst case is all 4 (try 0111 + 1001). In a
         ripple-carry adder that delay grows linearly with width, which is why a carry-select adder computes the upper
-        bits for both carry-in values in parallel and picks one with a mux.
+        bits for both carry-in values in parallel and picks one with a{' '}mux.
       </p>
     </div>
   );

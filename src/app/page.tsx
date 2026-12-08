@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import Demos from '@/components/Demos';
 import Diagram, { THUMB_COLORS } from '@/components/diagrams';
 import Reveal from '@/components/Reveal';
+import { tidy } from '@/lib/tidy';
 import { awards, education, experience, focusAreas, languages, profile, projects, skills } from '@/data/content';
 
 const NAV = [
@@ -75,13 +76,13 @@ export default function Home() {
               <h1 className="section-title">About Me</h1>
               <p className="lead">Hi, I&apos;m Kyle Dang!</p>
               {profile.intro.map((p, i) => (
-                <p key={i}>{p}</p>
+                <p key={i}>{tidy(p)}</p>
               ))}
               <dl className="skills">
                 {skills.map((sk) => (
                   <div key={sk.label}>
                     <dt>{sk.label}</dt>
-                    <dd>{sk.items}</dd>
+                    <dd>{tidy(sk.items)}</dd>
                   </div>
                 ))}
               </dl>
@@ -94,11 +95,11 @@ export default function Home() {
                     <Diagram name={f.diagram} />
                   </div>
                   <div>
-                    <h3>{f.title}</h3>
-                    <p>{f.description}</p>
+                    <h3>{tidy(f.title)}</h3>
+                    <p>{tidy(f.description)}</p>
                     <ul className="checks">
                       {f.points.map((pt) => (
-                        <li key={pt}>{pt}</li>
+                        <li key={pt}>{tidy(pt)}</li>
                       ))}
                     </ul>
                   </div>
@@ -113,7 +114,7 @@ export default function Home() {
           <div className="wrap">
             <h2 className="section-title" data-reveal>Try My Work</h2>
             <p className="section-intro" data-reveal>
-              Small live versions of things I build and practice. Click around: everything is computed as you go.
+              Small live versions of things I build and practice. Click around: everything is computed as you{' '}go.
             </p>
             <div className="demos-wrap" data-reveal>
               <Demos />
@@ -136,10 +137,10 @@ export default function Home() {
                       <h3>{p.title}</h3>
                       <span className="muted small nowrap">{p.period}</span>
                     </div>
-                    <p>{p.description}</p>
+                    <p>{tidy(p.description)}</p>
                     <ul className="bullets">
                       {p.highlights.map((h) => (
-                        <li key={h}>{h}</li>
+                        <li key={h}>{tidy(h)}</li>
                       ))}
                     </ul>
                     <div className="project-foot">
@@ -170,14 +171,14 @@ export default function Home() {
               {experience.map((e) => (
                 <article key={e.role} className="entry">
                   <div className="entry-head">
-                    <h4>{e.role}</h4>
+                    <h4>{tidy(e.role)}</h4>
                     <span className="entry-date">{e.period}</span>
                   </div>
                   <p className="entry-sub">
-                    {e.org} · {e.location}
+                    {tidy(`${e.org} · ${e.location}`)}
                   </p>
                   {e.bullets.map((b) => (
-                    <p key={b} className="entry-text">{b}</p>
+                    <p key={b} className="entry-text">{tidy(b)}</p>
                   ))}
                 </article>
               ))}
@@ -190,7 +191,7 @@ export default function Home() {
                   <li key={`${a.event}${a.date}`} className="entry-head award-row">
                     <span>
                       <strong>{a.result}</strong>
-                      <span className="entry-sub-inline"> · {a.event}</span>
+                      <span className="entry-sub-inline"> · {tidy(a.event)}</span>
                     </span>
                     <span className="entry-date">{a.date}</span>
                   </li>
@@ -204,22 +205,22 @@ export default function Home() {
                 {education.map((ed) => (
                   <article key={ed.school} className="entry">
                     <div className="entry-head">
-                      <h4>{ed.school}</h4>
+                      <h4>{tidy(ed.school)}</h4>
                       <span className="entry-date">{ed.period}</span>
                     </div>
                     <p className="entry-sub">
-                      {ed.degree} · {ed.location}
+                      {tidy(`${ed.degree} · ${ed.location}`)}
                     </p>
                     {ed.details.map((d) => (
                       <p key={d.label} className="entry-text">
-                        <strong>{d.label}:</strong> {d.text}
+                        <strong>{d.label}:</strong> {tidy(d.text)}
                       </p>
                     ))}
                   </article>
                 ))}
               </div>
               <p className="entry-text bg-languages">
-                <strong>Languages:</strong> {languages}
+                <strong>Languages:</strong> {tidy(languages)}
               </p>
             </div>
           </div>
