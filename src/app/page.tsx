@@ -4,7 +4,8 @@ import Demos from '@/components/Demos';
 import Diagram, { THUMB_COLORS } from '@/components/diagrams';
 import Reveal from '@/components/Reveal';
 import { tidy } from '@/lib/tidy';
-import { awards, education, experience, focusAreas, languages, profile, projects, skills } from '@/data/content';
+import Background from '@/components/Background';
+import { focusAreas, profile, projects, skills } from '@/data/content';
 
 const NAV = [
   { label: 'Home', href: '#top' },
@@ -162,66 +163,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Background: experience, awards and education together */}
+        {/* Background: experience, awards and education as a tabbed timeline */}
         <section id="background" className="section">
           <div className="wrap">
             <h2 className="section-title" data-reveal>Background</h2>
-            <div className="bg-block" data-reveal>
-              <h3 className="bg-heading">Experience</h3>
-              {experience.map((e) => (
-                <article key={e.role} className="entry">
-                  <div className="entry-head">
-                    <h4>{tidy(e.role)}</h4>
-                    <span className="entry-date">{e.period}</span>
-                  </div>
-                  <p className="entry-sub">
-                    {tidy(`${e.org} · ${e.location}`)}
-                  </p>
-                  {e.bullets.map((b) => (
-                    <p key={b} className="entry-text">{tidy(b)}</p>
-                  ))}
-                </article>
-              ))}
-            </div>
-
-            <div className="bg-block" data-reveal>
-              <h3 className="bg-heading">Competitions &amp; Awards</h3>
-              <ul className="award-list">
-                {awards.map((a) => (
-                  <li key={`${a.event}${a.date}`} className="entry-head award-row">
-                    <span>
-                      <strong>{a.result}</strong>
-                      <span className="entry-sub-inline"> · {tidy(a.event)}</span>
-                    </span>
-                    <span className="entry-date">{a.date}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-block" data-reveal>
-              <h3 className="bg-heading">Education</h3>
-              <div className="edu-cols">
-                {education.map((ed) => (
-                  <article key={ed.school} className="entry">
-                    <div className="entry-head">
-                      <h4>{tidy(ed.school)}</h4>
-                      <span className="entry-date">{ed.period}</span>
-                    </div>
-                    <p className="entry-sub">
-                      {tidy(`${ed.degree} · ${ed.location}`)}
-                    </p>
-                    {ed.details.map((d) => (
-                      <p key={d.label} className="entry-text">
-                        <strong>{d.label}:</strong> {tidy(d.text)}
-                      </p>
-                    ))}
-                  </article>
-                ))}
-              </div>
-              <p className="entry-text bg-languages">
-                <strong>Languages:</strong> {tidy(languages)}
-              </p>
+            <div data-reveal>
+              <Background />
             </div>
           </div>
         </section>

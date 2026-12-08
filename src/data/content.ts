@@ -138,67 +138,112 @@ export const projects: Project[] = [
   },
 ];
 
-export interface ExperienceItem {
-  role: string;
-  org: string;
-  period: string;
-  location: string;
-  bullets: string[];
+// Background timeline: one group per organization, with every role or
+// result there listed under it (newest first).
+export interface TimelineRole {
+  title: string;
+  date: string;
+  bullets?: string[];
 }
 
-export const experience: ExperienceItem[] = [
+export interface TimelineGroup {
+  org: string;
+  mark: string; // short initials, shown when there is no logo
+  color: string;
+  logo?: string; // official logo in /public/logos
+  logoFit?: 'contain' | 'cover'; // cover for logos that are already round
+  location?: string;
+  roles: TimelineRole[];
+}
+
+export const experienceTimeline: TimelineGroup[] = [
   {
-    role: 'Selected Participant, Virtual Discovery Event',
     org: 'Susquehanna International Group (SIG)',
-    period: 'Dec 2026',
+    mark: 'SIG',
+    color: '#1f3a68',
+    logo: '/logos/sig.png',
     location: 'Virtual',
-    bullets: [
-      'Selected from hundreds of applicants for an industry discovery program exploring quantitative trading, technology, and strategic problem-solving.',
+    roles: [
+      {
+        title: 'Selected Participant, Virtual Discovery Event',
+        date: 'Dec 2026',
+        bullets: [
+          'Selected from hundreds of applicants for an industry discovery program exploring quantitative trading, technology, and strategic problem-solving.',
+        ],
+      },
     ],
   },
 ];
 
-export const awards: { result: string; event: string; date: string }[] = [
-  { result: '37th Place', event: 'ICPC North America Mid-Atlantic Regional', date: 'Nov 2026' },
-  { result: 'Competitor', event: 'William Lowell Putnam Mathematical Competition', date: 'Dec 2026' },
-  { result: 'Third Place in Informatics', event: 'Ho Chi Minh City Excellent Student Contest, Grade 12', date: 'Mar 2026' },
-  { result: 'Honorable Mention', event: 'ICPC Vietnam National Programming Contest', date: 'Nov 2024' },
-  { result: 'Honorable Mention', event: 'ICPC Vietnam Northern Provincial Programming Contest', date: 'Oct 2024' },
-  { result: 'Honorable Mention', event: 'ICPC Vietnam Central Provincial Programming Contest', date: 'Sep 2024' },
-  { result: 'Second Place in Mathematics', event: 'Ho Chi Minh City Excellent Student Contest, Grade 9', date: 'Mar 2023' },
+export const awardsTimeline: TimelineGroup[] = [
+  {
+    org: 'ICPC North America',
+    mark: 'ICPC',
+    color: '#283593',
+    logo: '/logos/icpc.png',
+    roles: [{ title: '37th Place, Mid-Atlantic Regional', date: 'Nov 2026' }],
+  },
+  {
+    org: 'William Lowell Putnam Mathematical Competition',
+    mark: 'Σ',
+    color: '#1f2430',
+    logo: '/logos/maa.png',
+    roles: [{ title: 'Competitor', date: 'Dec 2026' }],
+  },
+  {
+    org: 'Ho Chi Minh City Excellent Student Contest',
+    mark: 'HCM',
+    color: '#9a1f1a',
+    roles: [
+      { title: 'Third Place in Informatics, Grade 12', date: 'Mar 2026' },
+      { title: 'Second Place in Mathematics, Grade 9', date: 'Mar 2023' },
+    ],
+  },
+  {
+    org: 'ICPC Vietnam',
+    mark: 'ICPC',
+    color: '#0d5c63',
+    logo: '/logos/icpc.png',
+    roles: [
+      { title: 'Honorable Mention, National Programming Contest', date: 'Nov 2024' },
+      { title: 'Honorable Mention, Northern Provincial Programming Contest', date: 'Oct 2024' },
+      { title: 'Honorable Mention, Central Provincial Programming Contest', date: 'Sep 2024' },
+    ],
+  },
 ];
 
-export interface EducationEntry {
-  school: string;
-  degree: string;
-  period: string;
-  location: string;
-  details: { label: string; text: string }[];
-}
-
-export const education: EducationEntry[] = [
+export const educationTimeline: TimelineGroup[] = [
   {
-    school: 'Drexel University',
-    degree: 'B.S. in Computer Engineering, Honors Program',
-    period: 'Expected June 2030',
+    org: 'Drexel University',
+    mark: 'DU',
+    color: '#07294d',
+    logo: '/logos/drexel.svg',
     location: 'Philadelphia, PA',
-    details: [
+    roles: [
       {
-        label: 'Coursework',
-        text: 'Digital Logic Design, Programming for Engineers, Physics II (Electricity & Magnetism), Linear Algebra, Multivariable Calculus',
+        title: 'B.S. in Computer Engineering, Honors Program',
+        date: 'Expected June 2030',
+        bullets: [
+          'Coursework: Digital Logic Design, Programming for Engineers, Physics II (Electricity & Magnetism), Linear Algebra, Multivariable Calculus',
+        ],
       },
     ],
   },
   {
-    school: 'Le Hong Phong High School for the Gifted',
-    degree: 'High School Diploma, Mathematics Specialized Program',
-    period: 'May 2026',
+    org: 'Le Hong Phong High School for the Gifted',
+    mark: 'LHP',
+    color: '#9a1f1a',
+    logo: '/logos/lhp.png',
+    logoFit: 'cover',
     location: 'Ho Chi Minh City, Vietnam',
-    details: [
-      { label: 'GPA', text: '9.2/10 · SAT 1500 (Math 790)' },
+    roles: [
       {
-        label: 'AP',
-        text: 'Calculus BC (5), Computer Science A (5), Physics C: Mechanics (4), Physics C: Electricity & Magnetism (4)',
+        title: 'High School Diploma, Mathematics Specialized Program',
+        date: 'May 2026',
+        bullets: [
+          'GPA 9.2/10 · SAT 1500 (Math 790)',
+          'AP: Calculus BC (5), Computer Science A (5), Physics C: Mechanics (4), Physics C: Electricity & Magnetism (4)',
+        ],
       },
     ],
   },
