@@ -103,7 +103,7 @@ export const projects: Project[] = [
       'Built ripple-carry, carry-select and adder-subtractor circuits from reusable modules, with latch-free combinational logic.',
     ],
     tags: ['Verilog', 'HDLBits'],
-    links: [{ label: 'Try the adder demo', href: '#demos' }],
+    links: [],
     diagram: 'chain',
   },
   {

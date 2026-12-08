@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import Demos from '@/components/Demos';
 import Diagram, { THUMB_COLORS } from '@/components/diagrams';
 import Reveal from '@/components/Reveal';
 import { tidy } from '@/lib/tidy';
@@ -72,12 +71,11 @@ export default function Home() {
       </header>
 
       <main id="top" className="content">
-        {/* About + live demos */}
+        {/* About */}
         <section id="about" className="section">
           <div className="wrap about-grid">
             <div data-reveal>
-              <h1 className="section-title">About Me</h1>
-              <p className="lead">Hi, I&apos;m Kyle Dang!</p>
+              <h1 className="section-title">{tidy('Hi, I am Kyle Dang')}</h1>
               {profile.intro.map((p, i) => (
                 <p key={i}>{tidy(p)}</p>
               ))}
@@ -108,19 +106,6 @@ export default function Home() {
                   </div>
                 </article>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Demos */}
-        <section id="demos" className="section">
-          <div className="wrap">
-            <h2 className="section-title" data-reveal>Try My Work</h2>
-            <p className="section-intro" data-reveal>
-              Small live versions of things I build and practice. Click around: everything is computed as you{' '}go.
-            </p>
-            <div className="demos-wrap" data-reveal>
-              <Demos />
             </div>
           </div>
         </section>
