@@ -1547,7 +1547,8 @@ h3,
 .bgx-tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr; /* one equal column per tab, however many */
   padding: 4px;
   border-radius: 10px;
   background: #eef0f4;
@@ -1837,6 +1838,191 @@ h3,
 }
 
 /* ============================================================
+   Two-screen layout
+   Screen 1: intro + projects. Screen 2: experience and awards, with
+   education in a column beside them. Each fills one window on desktop.
+   ============================================================ */
+.screen {
+  min-height: calc(100svh - 61px);
+  display: flex;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.screen + .screen {
+  border-top: 1px solid var(--line);
+}
+
+.screen > .wrap {
+  width: 100%;
+}
+
+.screen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.bg-screen {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+
+/* Small caps label used for every column heading */
+.col-label {
+  font: 700 13px var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+
+.intro .section-title {
+  margin-bottom: 14px;
+}
+
+.intro p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin-bottom: 0.8em;
+}
+
+.intro .skills {
+  margin-top: 14px;
+  padding: 10px 14px;
+  font-size: 14.5px;
+}
+
+/* Compact project rows */
+.proj-row {
+  display: flex;
+  gap: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+
+.proj-row .thumb {
+  width: 96px;
+  align-self: flex-start;
+}
+
+.proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.proj-row h3 {
+  font-size: 16px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.proj-period {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.proj-row p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 3px 0 4px;
+  color: var(--text);
+}
+
+.proj-points {
+  margin: 0 0 6px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.proj-points li {
+  margin: 1px 0;
+}
+
+.proj-points li::marker {
+  color: var(--accent);
+}
+
+.proj-row .project-foot {
+  margin-top: 0;
+}
+
+/* Screen 2 */
+.bg-screen .bgx-card {
+  padding: 16px 18px 2px;
+}
+
+.edu {
+  border-left: 1px solid var(--line);
+  padding-left: 32px;
+}
+
+.edu-item {
+  margin-bottom: 26px;
+}
+
+.edu-item h3 {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+
+.edu-degree {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 0 0 2px;
+}
+
+.edu-date {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.edu-detail {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 3px;
+}
+
+@media (max-width: 960px) {
+  .screen {
+    min-height: 0;
+    display: block;
+    padding: 36px 0;
+  }
+  .screen-grid,
+  .bg-screen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .edu {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .proj-row {
+    flex-direction: column;
+  }
+  .proj-row .thumb {
+    width: 100%;
+    aspect-ratio: 16 / 7;
+  }
+}
+
+/* ============================================================
    Dark mode
    Follows the system setting until the visitor picks one with the
    toggle; the choice is stored and applied before first paint.
@@ -1919,4 +2105,32 @@ html[data-theme='dark'] .theme-toggle .icon-sun {
 
 .icon-ink {
   fill: var(--ink);
+}
+
+/* Smaller tags and links inside the compact project rows */
+.proj-row .project-foot {
+  gap: 6px 12px;
+}
+
+.proj-row .tag {
+  font-size: 12px;
+  padding: 1px 8px;
+}
+
+.proj-row .arrow-link {
+  font-size: 13.5px;
+}
+
+/* Narrower laptops: slightly smaller intro so screen 1 still fits */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .screen {
+    padding: 14px 0;
+  }
+  .intro p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .intro .skills {
+    font-size: 14px;
+  }
 }

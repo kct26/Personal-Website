@@ -5,7 +5,7 @@ import Reveal from '@/components/Reveal';
 import { tidy } from '@/lib/tidy';
 import Background from '@/components/Background';
 import ThemeToggle from '@/components/ThemeToggle';
-import { focusAreas, profile, projects, skills } from '@/data/content';
+import { educationTimeline, languages, profile, projects, skills } from '@/data/content';
 
 const NAV = [
   { label: 'Home', href: '#top' },
@@ -71,11 +71,11 @@ export default function Home() {
       </header>
 
       <main id="top" className="content">
-        {/* About */}
-        <section id="about" className="section">
-          <div className="wrap about-grid">
-            <div data-reveal>
-              <h1 className="section-title">{tidy('Hi, I am Kyle Dang')}</h1>
+        {/* Screen 1: who I am, and what I've built */}
+        <section id="about" className="screen">
+          <div className="wrap screen-grid">
+            <div className="intro" data-reveal>
+              <h1 className="section-title">{tidy('Hi, this is Kyle!')}</h1>
               {profile.intro.map((p, i) => (
                 <p key={i}>{tidy(p)}</p>
               ))}
@@ -88,45 +88,21 @@ export default function Home() {
                 ))}
               </dl>
             </div>
-            <div id="focus" className="focus-list">
-              <h2 className="focus-heading" data-reveal>What I Do</h2>
-              {focusAreas.map((f, i) => (
-                <article key={f.title} className="card focus-card" data-reveal style={delay(i + 1)}>
-                  <div className="thumb" style={{ background: THUMB_COLORS[f.diagram] }}>
-                    <Diagram name={f.diagram} />
-                  </div>
-                  <div>
-                    <h3>{tidy(f.title)}</h3>
-                    <p>{tidy(f.description)}</p>
-                    <ul className="checks">
-                      {f.points.map((pt) => (
-                        <li key={pt}>{tidy(pt)}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* Projects */}
-        <section id="projects" className="section">
-          <div className="wrap">
-            <h2 className="section-title" data-reveal>Projects</h2>
-            <div className="project-list">
+            <div id="projects" className="col">
+              <h2 className="col-label" data-reveal>Projects</h2>
               {projects.map((p, i) => (
-                <article key={p.title} className="card project-card" data-reveal style={delay(i)}>
+                <article key={p.title} className="card proj-row" data-reveal style={delay(i + 1)}>
                   <div className="thumb" style={{ background: THUMB_COLORS[p.diagram] }}>
                     <Diagram name={p.diagram} />
                   </div>
-                  <div className="project-body">
-                    <div className="row-between">
-                      <h3>{p.title}</h3>
-                      <span className="muted small nowrap">{p.period}</span>
+                  <div>
+                    <div className="proj-head">
+                      <h3>{tidy(p.title)}</h3>
+                      <span className="proj-period">{p.period}</span>
                     </div>
                     <p>{tidy(p.description)}</p>
-                    <ul className="bullets">
+                    <ul className="proj-points">
                       {p.highlights.map((h) => (
                         <li key={h}>{tidy(h)}</li>
                       ))}
@@ -150,13 +126,38 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Background: experience, awards and education as a tabbed timeline */}
-        <section id="background" className="section">
-          <div className="wrap">
-            <h2 className="section-title" data-reveal>Background</h2>
-            <div data-reveal>
+        {/* Screen 2: experience and awards, with education beside them */}
+        <section id="background" className="screen">
+          <div className="wrap screen-grid bg-screen">
+            <div className="col" data-reveal>
+              <h2 className="col-label">Experience &amp; Awards</h2>
               <Background />
             </div>
+
+            <aside className="col edu" data-reveal style={delay(1)}>
+              <h2 className="col-label">Education</h2>
+              {educationTimeline.map((e) => (
+                <div key={e.org} className="edu-item">
+                  <h3>{tidy(e.org)}</h3>
+                  {e.roles.map((r) => (
+                    <div key={r.title}>
+                      <p className="edu-degree">{tidy(r.title)}</p>
+                      <p className="edu-date">
+                        {r.date}
+                        {e.location ? ` · ${e.location}` : ''}
+                      </p>
+                      {r.bullets?.map((b) => (
+                        <p key={b} className="edu-detail">{tidy(b)}</p>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ))}
+              <div className="edu-item">
+                <h3>Languages</h3>
+                <p className="edu-degree">{tidy(languages)}</p>
+              </div>
+            </aside>
           </div>
         </section>
 

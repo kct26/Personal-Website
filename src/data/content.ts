@@ -42,46 +42,6 @@ export const skills: { label: string; items: string }[] = [
   { label: 'Tools', items: 'Git, GitHub, Linux (shell scripting)' },
 ];
 
-export interface FocusArea {
-  title: string;
-  description: string;
-  points: string[];
-  diagram: DiagramKey;
-}
-
-export const focusAreas: FocusArea[] = [
-  {
-    title: 'Digital Hardware',
-    description:
-      'My main focus. I describe digital circuits in Verilog as small, reusable modules and check them in simulation with testbenches.',
-    points: [
-      '36 HDLBits exercises: vectors, module hierarchy, procedural blocks',
-      'Built ripple-carry, carry-select and adder-subtractor circuits',
-      'Next: finite state machines and sequential design',
-    ],
-    diagram: 'halfAdder',
-  },
-  {
-    title: 'Algorithms & Competitive Programming',
-    description: 'I train for ICPC in C++ every day and publish my solutions, organized by topic.',
-    points: [
-      '37th, ICPC North America Mid-Atlantic Regional (Nov 2026)',
-      '185 problems published: 129 CSES in C++, 56 LeetCode in Python',
-    ],
-    diagram: 'graph',
-  },
-  {
-    title: 'Mathematics',
-    description: 'I come from a specialized mathematics program, and math is the base for both hardware and algorithms.',
-    points: [
-      'Competed in the William Lowell Putnam Competition (Dec 2026)',
-      'Second Place in Mathematics, HCMC Excellent Student Contest (Grade 9)',
-      'Linear Algebra and Multivariable Calculus at Drexel',
-    ],
-    diagram: 'curve',
-  },
-];
-
 export interface Project {
   title: string;
   period: string;

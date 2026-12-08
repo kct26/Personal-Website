@@ -1,19 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  awardsTimeline,
-  educationTimeline,
-  experienceTimeline,
-  languages,
-  type TimelineGroup,
-} from '@/data/content';
+import { awardsTimeline, experienceTimeline, type TimelineGroup } from '@/data/content';
 import { tidy } from '@/lib/tidy';
 
 const TABS = [
   { id: 'experience', label: 'Experience', groups: experienceTimeline },
   { id: 'awards', label: 'Awards', groups: awardsTimeline },
-  { id: 'education', label: 'Education', groups: educationTimeline },
 ] as const;
 
 type TabId = (typeof TABS)[number]['id'];
@@ -48,11 +41,6 @@ export default function Background() {
         {current.groups.map((g) => (
           <Group key={g.org} group={g} />
         ))}
-        {tab === 'education' && (
-          <p className="bgx-note">
-            <strong>Languages:</strong> {tidy(languages)}
-          </p>
-        )}
       </div>
     </div>
   );
