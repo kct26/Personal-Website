@@ -1204,7 +1204,7 @@ h3,
 }
 
 .demos-wrap {
-  max-width: 760px;
+  max-width: none;
 }
 
 /* Background: three columns */
@@ -1557,7 +1557,7 @@ h3,
 
 /* Background: tabbed timeline */
 .bgx {
-  max-width: 820px;
+  max-width: none;
 }
 
 .bgx-tabs {
@@ -1798,6 +1798,13 @@ h3,
 .demo-stage {
   padding: 16px 16px 6px;
   min-height: 250px;
+}
+
+/* The panel spans the full column; the diagram itself stays a
+   comfortable size and sits in the middle. */
+.demo-stage > div {
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .demo-svg {
